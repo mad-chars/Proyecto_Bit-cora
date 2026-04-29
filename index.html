@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Práctica 07 | Bitácora Firebase</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+
+<div class="container">
+<h1>Bitácora con Firebase</h1>
+
+
+<input id="nombre" placeholder="Nombre">
+<input id="grupo" placeholder="Grupo">
+<input id="fecha" type="date">
+
+
+<textarea id="introduccion" placeholder="Introducción"></textarea>
+
+
+<div class="activities-container">
+  <div class="activity-item">
+    <button class="activity-header">
+      <span class="activity-number">1</span>
+      <input id="actividad1" class="activity-input-title" placeholder="Nombre de la actividad" />
+      <span class="activity-toggle">▼</span>
+    </button>
+    <div class="activity-content">
+      <textarea id="descripcion1" placeholder="Descripción"></textarea>
+      <textarea id="resultado1" placeholder="Resultado"></textarea>
+    </div>
+  </div>
+
+
+  <div class="activity-item">
+    <button class="activity-header">
+      <span class="activity-number">2</span>
+      <input id="actividad2" class="activity-input-title" placeholder="Nombre de la actividad" />
+      <span class="activity-toggle">▼</span>
+    </button>
+    <div class="activity-content">
+      <textarea id="descripcion2" placeholder="Descripción"></textarea>
+      <textarea id="resultado2" placeholder="Resultado"></textarea>
+    </div>
+  </div>
+
+
+  <div class="activity-item">
+    <button class="activity-header">
+      <span class="activity-number">3</span>
+      <input id="actividad3" class="activity-input-title" placeholder="Nombre de la actividad" />
+      <span class="activity-toggle">▼</span>
+    </button>
+    <div class="activity-content">
+      <textarea id="descripcion3" placeholder="Descripción"></textarea>
+      <textarea id="resultado3" placeholder="Resultado"></textarea>
+    </div>
+  </div>
+
+
+  <div class="activity-item">
+    <button class="activity-header">
+      <span class="activity-number">4</span>
+      <input id="actividad4" class="activity-input-title" placeholder="Nombre de la actividad" />
+      <span class="activity-toggle">▼</span>
+    </button>
+    <div class="activity-content">
+      <textarea id="descripcion4" placeholder="Descripción"></textarea>
+      <textarea id="resultado4" placeholder="Resultado"></textarea>
+    </div>
+  </div>
+
+
+  <div class="activity-item">
+    <button class="activity-header">
+      <span class="activity-number">5</span>
+      <input id="actividad5" class="activity-input-title" placeholder="Nombre de la actividad" />
+      <span class="activity-toggle">▼</span>
+    </button>
+    <div class="activity-content">
+      <textarea id="descripcion5" placeholder="Descripción"></textarea>
+      <textarea id="resultado5" placeholder="Resultado"></textarea>
+    </div>
+  </div>
+</div>
+
+
+<textarea id="conclusion" placeholder="Conclusiónes generales"></textarea>
+
+
+<button id="btnGuardar">Guardar en Firebase</button>
+<button id="btnConsultar">Consultar registros</button>
+
+
+<pre id="salida"></pre>
+</div>
+
+
+<!-- Firebase -->
+<script type="module">
+
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDtP-QLyjXUH-SeWZ92wpw3ebo6jwgEj_g",
+  authDomain: "dreamteam-85f5c.firebaseapp.com",
+  projectId: "dreamteam-85f5c",
+  storageBucket: "dreamteam-85f5c.firebasestorage.app",
+  messagingSenderId: "788698653322",
+  appId: "1:788698653322:web:6814f7c4d2823bcd4bc373"
+};
+
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+
+window.db = db;
+window.collection = collection;
+window.addDoc = addDoc;
+window.getDocs = getDocs;
+
+
+</script>
+
+
+<script src="script.js"></script>
+
+
+</body>
+</html>
